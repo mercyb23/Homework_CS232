@@ -9,3 +9,37 @@ main function
 second half of indexPage function
 
 9 hours were put into this project
+
+void freestack(struct stacknode *stackptr) {  
+if (stackptr == NULL) 
+        		return; 
+    		freestack(stackptr->lower); 
+   		free(stackptr); 
+}
+int pop(struct stacknode **stackptr) { 
+    int data; 
+    if (*stackptr == NULL)  
+        return -1; 
+    struct stacknode *temp = *stackptr; 
+
+    data = temp->data; 
+
+    *stackptr = temp->lower; 
+    free(temp); 
+    return data;  
+
+}
+void push(int newdata, struct stacknode **stackptr) { 
+
+    struct stacknode *newnode = createstacknode(newdata); 
+    if (newnode == NULL) return; 
+    if (*stackptr == NULL) {
+        *stackptr = newnode; 
+    } else {  
+        newnode->lower = *stackptr; 
+
+        *stackptr = newnode;  
+
+    }     
+
+} 
